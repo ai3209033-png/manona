@@ -1,0 +1,253 @@
+<!DOCTYPE html>  
+<html lang="ar" dir="rtl">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">  
+    <title>Love Letter for Menna</title>  
+    
+    <!-- تحميل الصور مسبقاً في الخلفية لزيادة السرعة -->
+    <link rel="preload" as="image" href="menna-bg.jpg">
+    <link rel="preload" as="image" href="photo1.jpg">
+    <link rel="preload" as="image" href="photo2.jpg">
+    <link rel="preload" as="image" href="photo3.jpg">
+    <link rel="preload" as="image" href="photo4.jpg">
+    <link rel="preload" as="image" href="photo5.jpg">
+
+    <style>  
+        /* الإعدادات الأساسية */  
+        * { box-sizing: border-box; }  
+        
+        html, body {  
+            margin: 0; padding: 0; width: 100%; min-height: 100%;  
+            overflow-x: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;  
+            background: #ff7eb3; color: white; scroll-behavior: smooth;  
+        }  
+
+        .heart-fly {  
+            position: fixed; bottom: -50px; color: #ff0000; font-size: 20px;  
+            pointer-events: none; animation: fly linear infinite; z-index: 1;  
+        }  
+
+        @keyframes fly {  
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }  
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }  
+        }  
+
+        /* صفحة تسجيل الدخول */  
+        #login {  
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;  
+            background: linear-gradient(to bottom, #ff7eb3, #ff4fa3);  
+            display: flex; justify-content: center; align-items: center;  
+            z-index: 2000; transition: opacity 0.5s ease-out;  
+        }  
+
+        #login-box {  
+            background: white; padding: 25px; border-radius: 20px;  
+            width: 85%; max-width: 320px; box-shadow: 0px 10px 25px rgba(0,0,0,0.2);  
+            text-align: center;  
+        }  
+
+        #login-box h1 { color: #ff4fa3; margin-bottom: 10px; font-size: 24px; }  
+        #login-box p { color: #555; font-size: 16px; margin-bottom: 20px; }  
+
+        .input-group { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 20px; }  
+        input {  
+            width: 45%; padding: 12px; border-radius: 10px;  
+            border: 2px solid pink; font-size: 16px; text-align: center; outline: none;  
+        }  
+
+        #login-btn {  
+            background: #ff4fa3; color: white; border: none; padding: 15px;  
+            width: 100%; border-radius: 15px; font-size: 18px; cursor: pointer;  
+        }  
+
+        /* الحاوية الرئيسية */  
+        #main-content { display: none; width: 100%; }  
+
+        .section {  
+            min-height: 100vh; width: 100%; display: flex;  
+            flex-direction: column; align-items: center; justify-content: center;  
+            padding: 50px 20px; position: relative;  
+        }  
+
+        #section1 {  
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('menna-bg.jpg') no-repeat center center;  
+            background-size: cover; background-attachment: fixed; z-index: 5;  
+        }  
+
+        #section2 { background: linear-gradient(to bottom, #ff4fa3, #ff7eb3); z-index: 10; text-align: center; }  
+
+        #header-container { display: flex; flex-direction: column; align-items: center; width: 100%; }  
+
+        #love-text {  
+            font-size: 22px; padding: 8px 30px; border: 2px solid rgba(255,255,255,0.7);  
+            border-radius: 15px 15px 0 0; background: rgba(255, 79, 163, 0.4);  
+            backdrop-filter: blur(5px); border-bottom: none;  
+        }  
+
+        #name-text {  
+            font-size: 40px; font-weight: bold; padding: 0px 30px 10px 30px;  
+            border: 2px solid rgba(255,255,255,0.7); border-radius: 0 0 15px 15px;  
+            background: rgba(255, 79, 163, 0.4); backdrop-filter: blur(5px);  
+            border-top: none; margin-top: -2px;  
+        }  
+
+        #special-date-text { font-size: 18px; margin: 20px 0; font-weight: bold; text-shadow: 2px 2px 5px rgba(0,0,0,0.7); }  
+
+        /* العداد */  
+        #counter-box {  
+            background: rgba(0, 0, 0, 0.5); padding: 15px; border-radius: 20px;  
+            backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.2);  
+            width: 95%; max-width: 360px;  
+        }  
+
+        #counter-container { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }  
+        .counter-item { background: rgba(255,255,255,0.1); padding: 5px; border-radius: 10px; min-width: 50px; }  
+        .counter-value { font-size: 22px; font-weight: bold; display: block; }  
+        .counter-label { font-size: 11px; color: #ffb3d1; }  
+
+        .scroll-hint {  
+            margin-top: 40px; background: rgba(255, 255, 255, 0.2);  
+            padding: 10px 20px; border-radius: 50px; animation: pulseBounce 2s infinite;  
+        }  
+
+        @keyframes pulseBounce { 0%, 100% { transform: translateY(0); opacity: 0.8; } 50% { transform: translateY(15px); opacity: 1; } }  
+
+        /* ستايل الصور والبراويز */  
+        .photo-item {  
+            width: 100%; min-height: 80vh; display: flex; flex-direction: column;  
+            align-items: center; justify-content: center; margin-bottom: 100px;  
+            opacity: 0; transform: translateY(50px); transition: all 0.8s ease-out;  
+        }  
+
+        .photo-item.show { opacity: 1; transform: translateY(0); }  
+
+        .frame {  
+            background: white; padding: 12px; border-radius: 5px;  
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4); max-width: 85%; transform: rotate(-2deg);  
+        }  
+
+        .photo-item:nth-child(even) .frame { transform: rotate(2deg); }  
+        .frame img { width: 100%; height: auto; display: block; border-radius: 2px; }  
+        
+        .caption { margin-top: 25px; font-size: 20px; font-weight: bold; text-shadow: 1px 1px 4px rgba(0,0,0,0.5); }  
+
+        /* النافذة المنبثقة */  
+        .modal-overlay {  
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;  
+            background: rgba(0,0,0,0.85); z-index: 3000; justify-content: center; align-items: center;  
+        }  
+
+        .modal-content { background: white; color: #ff4fa3; padding: 30px; border-radius: 25px; text-align: center; max-width: 350px; }  
+        .heart { color: red; }
+    </style>  
+</head>  
+<body>
+
+<audio id="myMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="login">  
+    <div id="login-box">  
+        <h1>Hi Menna 💖</h1>  
+        <p>دخلي تاريخ ميلادك يا روحي</p>  
+        <div class="input-group">  
+            <input type="number" id="day" placeholder="يوم">  
+            <input type="number" id="month" placeholder="شهر">  
+        </div>  
+        <button id="login-btn" onclick="go()">اضغط هنا يا قمر 💕</button>  
+    </div>  
+</div>
+
+<div id="main-content">  
+    <div id="section1" class="section">  
+        <div id="header-container">  
+            <div id="love-text"><span class="heart">♥</span> بحبك <span class="heart">♥</span></div>  
+            <div id="name-text">Menna</div>  
+        </div>  
+        <div id="special-date-text">يوم ما عرفنا بعض كان يوم ولادتي <span class="heart">♥</span></div>  
+        <div id="counter-box">  
+            <div id="counter-container">  
+                <div class="counter-item"><span class="counter-value" id="years">0</span><span class="counter-label">سنة</span></div>  
+                <div class="counter-item"><span class="counter-value" id="months">0</span><span class="counter-label">شهر</span></div>  
+                <div class="counter-item"><span class="counter-value" id="days-val">0</span><span class="counter-label">يوم</span></div>  
+                <div class="counter-item"><span class="counter-value" id="hours">0</span><span class="counter-label">ساعة</span></div>  
+                <div class="counter-item"><span class="counter-value" id="minutes">0</span><span class="counter-label">دقيقة</span></div>  
+                <div class="counter-item"><span class="counter-value" id="seconds">0</span><span class="counter-label">ثانية</span></div>  
+            </div>  
+        </div>  
+        <div class="scroll-hint"><p>اسحبي لتحت يا قلبي ✨</p><span>↓</span></div>  
+    </div>  
+
+    <div id="section2" class="section">  
+        <div class="photo-scroller">  
+            <div class="photo-item"><div class="frame"><img src="photo1.jpg"></div><p class="caption">بحبك يا نور عيني ♥</p></div>  
+            <div class="photo-item"><div class="frame"><img src="photo2.jpg"></div><p class="caption">كل لحظه في عمري بتمني تكون معاكي ♥</p></div>  
+            <div class="photo-item"><div class="frame"><img src="photo3.jpg"></div><p class="caption">انا والقمر ♥</p></div>  
+            <div class="photo-item"><div class="frame"><img src="photo4.jpg"></div><p class="caption">عمري ما كنت مبسوط زي ما انا معاكي ♥</p></div>  
+            <div class="photo-item"><div class="frame"><img src="photo5.jpg"></div><p class="caption">بوعدك إن العداد هيفضل شغال لآخر العمر سوا ♥</p></div>  
+            <div id="final-surprise" style="margin:50px auto 100px; padding:20px; border:2px dashed white; border-radius:20px; cursor:pointer;" onclick="showMessage()">  
+                <p>لسه مخلصتش دوسي هنا 😂🙋🏻‍♂️</p>  
+            </div>  
+        </div>  
+    </div>
+</div>
+
+<div id="messageModal" class="modal-overlay">  
+    <div class="modal-content">  
+        <h2>يا روحي 💖</h2>  
+        <p>أنتِ أحلى حاجة حصلت في حياتي، وبوعدك هفضل أحبك لآخر نفس في عمري. 💍🌸</p>  
+        <button onclick="closeMessage()" style="background:#ff4fa3; color:white; border:none; padding:10px 20px; border-radius:10px;">يا روحي أنا 🥺❤️</button>  
+    </div>  
+</div>
+
+<script>  
+    function createHeart() {  
+        const heart = document.createElement('div'); heart.classList.add('heart-fly'); heart.innerText = '❤';  
+        heart.style.left = Math.random() * 95 + 'vw'; heart.style.animationDuration = Math.random() * 2 + 3 + 's';  
+        document.body.appendChild(heart); setTimeout(() => heart.remove(), 5000);  
+    }  
+    setInterval(createHeart, 400);  
+  
+    function go() {  
+        if (document.getElementById('day').value == "15" && document.getElementById('month').value == "7") {  
+            document.getElementById('login').style.opacity = '0';  
+            setTimeout(() => {  
+                document.getElementById('login').style.display = 'none';  
+                document.getElementById('main-content').style.display = 'block';  
+                document.getElementById('myMusic').play().catch(e => console.log(e));  
+                startCounter(); startScrollWatch();  
+            }, 500);  
+        } else { alert("التاريخ غلط يا حبيبتي 🙄💖"); }  
+    }  
+  
+    function startCounter() {  
+        const startDate = new Date("March 1, 2026 00:00:00"); 
+        setInterval(() => {  
+            const now = new Date(); const diff = now - startDate;  
+            let years = now.getFullYear() - startDate.getFullYear();  
+            let months = now.getMonth() - startDate.getMonth();  
+            let days = now.getDate() - startDate.getDate();  
+            if (days < 0) { months--; days += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }  
+            if (months < 0) { years--; months += 12; }  
+            document.getElementById('years').innerText = Math.max(0, years);  
+            document.getElementById('months').innerText = Math.max(0, months);  
+            document.getElementById('days-val').innerText = Math.max(0, days);  
+            document.getElementById('hours').innerText = Math.floor((diff / 3600000) % 24);  
+            document.getElementById('minutes').innerText = Math.floor((diff / 60000) % 60);  
+            document.getElementById('seconds').innerText = Math.floor((diff / 1000) % 60);  
+        }, 1000);  
+    }  
+  
+    function startScrollWatch() {  
+        const observer = new IntersectionObserver((entries) => {  
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('show'); });  
+        }, { threshold: 0.1 });  
+        document.querySelectorAll('.photo-item').forEach(item => observer.observe(item));  
+    }  
+    function showMessage() { document.getElementById('messageModal').style.display = 'flex'; }  
+    function closeMessage() { document.getElementById('messageModal').style.display = 'none'; }  
+</script>  
+</body>  
+</html>
